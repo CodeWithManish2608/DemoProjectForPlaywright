@@ -4,13 +4,13 @@ import { uploadAndDownload } from "../pages/fileUpload&Download";
 import { keyboardActions } from "../pages/keyboardActions";
 
 test.describe("UI validations", () => {
-  test("@Smoke validation of drag to drop", async ({ page, auth }) => {
+  test("@Smoke validation of drag to drop", async ({ page }) => {
     const dd = new DragDrop(page);
     await dd.dragNdropWithoutMouse();
     //await dd.ddWithMouse()
   });
 
-  test("@Regression validation of files", async ({ page, auth }) => {
+  test("@Regression validation of files", async ({ page }) => {
     const filesUp = new uploadAndDownload(page);
     await filesUp.fileUpload();
     await filesUp.fileDownload();
@@ -19,7 +19,7 @@ test.describe("UI validations", () => {
 
 
 test.describe("keyboardActions validations", () => {
-  test("@Keyboard validation of keyboard actions", async ({ page, auth }) => {
+  test("@Keyboard validation of keyboard actions", async ({ page }) => {
     test.setTimeout(120000);
     const keyboard = new keyboardActions(page);
     await keyboard.keyActions();
